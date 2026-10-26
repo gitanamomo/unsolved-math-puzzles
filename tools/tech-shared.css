@@ -1,0 +1,12 @@
+/* Vector numerals preserve their original text for copy, access, and evidence. */
+.digital-wrap{display:inline-block;position:relative;width:calc(var(--digit-count)*.6em);white-space:nowrap;line-height:1.15;vertical-align:baseline;text-align:center;font-variant-numeric:tabular-nums}
+.digital-value{opacity:0;white-space:nowrap}.digital-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;display:block}.segment-on{fill:currentColor}.segment-off{fill:currentColor;opacity:.055}
+.digital-svg{filter:drop-shadow(0 0 2px color-mix(in srgb,currentColor 28%,transparent))}
+[data-motion]{font:10px/1.6 ui-monospace,monospace;letter-spacing:0;padding:5px 9px;border-radius:3px;white-space:nowrap}
+.motion-off .tech-orbit,.motion-off .tech-sweep,.motion-off .tech-signal,.motion-off .tech-flow,.motion-off .pulse,.motion-off .fade{animation:none!important}.motion-off body:after{display:none}.motion-off *{scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){.tech-orbit,.tech-sweep,.tech-signal,.tech-flow{animation:none!important}body:after{display:none}}
+@supports not (color:color-mix(in srgb,white 20%,transparent)){.digital-svg{filter:none}}
+
+.digital-token{display:inline-block;white-space:nowrap;vertical-align:baseline}.stat-row b,.closing-metrics b,.socket{white-space:nowrap}
+
+.motion-off *,.motion-off *::before,.motion-off *::after{animation:none!important;transition:none!important}
