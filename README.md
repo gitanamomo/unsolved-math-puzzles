@@ -16,6 +16,7 @@
 - `GAME.md`：游戏规则、数学边界、存档和修改指南。
 - `TECH-VISUAL.md`、`tools/`：科技数码视觉源文件与内嵌生成方式。
 - `tests/tech-verify.cjs`、`qa/tech-verification.json`：数码字形、动效与布局专项检查。
+- `tests/guide-verify.cjs`、`qa/guide-verification.json`：新手数学导航（16 题三步入门）专项回归。
 - `versions/v3/`：本次视觉升级前的游戏与演示页面。
 - `tests/game-verify.cjs`、`qa/game-verification.json`：游戏完整流程与模拟触屏测试。
 - `qa/game-*.png`：游戏桌面、手机版式与结尾截图。
@@ -28,6 +29,17 @@
 - `qa/solved-desktop.png`、`qa/solved-mobile.png`：已解展区的桌面与手机截图。
 
 ## 内容与互动
+
+### 小白导航 · 先懂意思，再看公式
+
+每道题在互动实验前新增三步导读，可直接点选或按“下一步”切换：
+
+1. **情境图**：先用硬币、地图、橘子、找密码等生活画面搭起直觉。
+2. **真正问题**：用一句话说明数学家究竟要证明什么。
+3. **防误区**：标出有限例子、计算搜索、模型示意与完整证明之间的差别。
+
+导读对应 16 道独立题目各自撰写；切换题目会自动从第一步开始。青色终端面板、雷达读数和轻量轨迹动效与页面数码风格统一；系统减少动态效果时会停用旋转装饰。导读不设门槛、不计分，可随时跳过，后面仍保留准确表述、实验边界与来源。
+
 
 | 问题 | 可以动手做什么 | 实验性质 |
 | --- | --- | --- |
@@ -70,17 +82,20 @@
 - 离线 file:// 打开，无 JavaScript 页面错误、无 HTTP(S) 请求。
 - 已检查桌面与手机截图。WebKit 程序未安装，不能据此宣称 Safari / iPhone 实机通过。动画、SVG、触摸、文件打开方式仍建议实机检查。
 
-测试依赖本机已有 Node 与 Playwright，未安装新依赖。当前测试脚本使用本机 bundled Playwright 的绝对路径。其他机器需将脚本首行路径改为自己的 Playwright 包，或改为 `require('playwright')` 后自行准备环境。运行：
+2026-10-31：新增 `tests/guide-verify.cjs`，针对 10-30 新手数学导航（16 题三步入门）做专项回归，共 44 项检查通过，详见 `qa/guide-verification.json`。覆盖三步标签切换、`下一步` 循环、16 题正文真实渲染、进度计数与 reduced-motion 装饰停用。
+
+测试依赖本机已有 Node 与 Playwright，未安装新依赖。测试脚本首行已改为「优先 `require('playwright')`，失败再回退到本机 bundled Playwright 绝对路径」，本机与 CI 均可直接运行，无需手工改路径。运行：
 
 ```bash
 node tests/verify.cjs
+node tests/guide-verify.cjs
 ```
 
 截图等待入场动画完成，测试浏览器会关闭，无需运行开发服务器。
 
 ## 修改指南
 
-1. 修改内容：编辑脚本中的 `data`；每题具有 `intro`、`known`、`why`、`formal`、`steps`、`barrier`、`quiz` 与 `sources`。
+1. 修改内容：编辑脚本中的 `data`；每题具有 `intro`、`known`、`why`、`formal`、`steps`、`barrier`、`quiz` 与 `sources`；`beginnerGuides` 为每道题提供生活类比、目标问句和常见误区。
 2. 修改交互：编辑 `experiments` 中同名函数。`show()` 负责统一外壳与切换时清除播放定时器。
 3. 修改解法导览：已解题加入 `solvedKeys`，补全 `credit`、`method` 与 `steps`，并在 `initProof()` 的 `motifs` 中设置每一步的逻辑提炼；当前七题均为科普概括。
 4. 修改视觉：编辑顶部 `<style>` 的颜色变量和布局规则。移动断点为 760px，尊重 `prefers-reduced-motion`。
@@ -127,4 +142,19 @@ node tests/verify.cjs
 - 两页新增动效开关，保存本地偏好并优先尊重系统“减少动态效果”。七段式数字为内嵌 SVG，真实文本保留，不依赖下载字体。
 - `tools/` 保存可维护的视觉源与幂等内嵌生成器；`TECH-VISUAL.md` 说明修改与检查方法；`versions/v3/` 保留升级前原版。
 - 原有游戏、16 题演示及新增数码视觉专项分别验证，报告与截图保留在 `qa/`。Safari / iPhone 尚未实机验收。
-- 未初始化、提交或推送 Git；仍遵守提交前确认要求。
+- 项目随后按用户确认初始化 Git，并创建本地首次提交 `33597be`（`feat: 创建未解数学难题互动演示`）；此次视觉升级当时尚未推送。
+
+### 2026-10-30 · 新手数学导航
+
+- 在 `index.html` 为 16 道独立题目各自补入三步入门解释：生活情境、真正要问的问题、最易混淆的边界。
+- 加入可点击的导读切换器、连续下一步按钮、动态读数和雷达环装饰；尊重系统减少动态效果设置。
+- 导读放在正式互动实验之前，不替代原来的严谨陈述、已知进展、证明路线与资料来源。
+- 更新 `tools/theme-atlas.css` 并重新生成内嵌主题；离线与单文件交付结构不变。
+- Git 提交：本轮导读改动尚未提交，等待用户对本次提交确认。远端推送仍待 GitHub CLI 设备授权完成。未运行自动化测试，也未完成 Safari / iPhone 实机验收；旧验证报告反映 2026-10-26 的旧页面状态，不代表本次变更通过回归测试。
+
+### 2026-10-31 · 审计改进（填补测试覆盖与可移植）
+
+- `tests/guide-verify.cjs`、`qa/guide-verification.json`：新增（44 项 PASS），针对 10-30 新手数学导航做自动化回归，覆盖三步标签切换、连续下一步循环、16 题导读正文真实渲染（非占位）、进度计数与 reduced-motion 装饰停用。
+- `tests/verify.cjs`、`tests/game-verify.cjs`、`tests/tech-verify.cjs`：首行改为「优先 `require('playwright')`，失败回退本机 bundled Playwright 绝对路径」，解除机器绑定，本机与 CI 均可直接运行。
+- `README.md`：同步验证说明，移除「需手工改路径」的旧描述，补充 `guide-verify.cjs` 条目与运行示例。
+- 上述改动随后由用户确认后提交（详见 Git 记录）。

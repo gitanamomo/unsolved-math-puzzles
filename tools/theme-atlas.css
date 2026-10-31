@@ -5,3 +5,37 @@ button{border-radius:3px;background:#0e2032;border-color:#36516a}button:hover{ba
 @keyframes atlasScan{0%,100%{transform:translateY(-110%)}50%{transform:translateY(440%)}}.motion-off .orb:after{animation:none;display:none}
 @media(max-width:760px){header{height:68px;gap:10px}.topmeta>span{display:none}.topmeta{gap:0}.brand{font-size:14px;gap:8px}.hero{padding-top:35px}.hero h1{font-size:clamp(30px,8.4vw,50px);letter-spacing:0}.hero .eyebrow{font-size:9px;letter-spacing:1px}.problem-head h2{font-size:27px}.equation{font-size:clamp(27px,8vw,37px)}.small-equation{font-size:28px}.tile{font-size:17px}.num{font-size:17px}.game-invite strong{font-size:16px}.game-invite small{font-size:10px}.game-invite b{font-size:11px}.experiment-top strong:before{display:none}.proof-tabs button b{font-size:22px}.stat-row b{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.orb:after{animation:none;display:none}}
+
+/* Beginner mission guide / three short steps from intuition to proof */
+.beginner-lab{position:relative;margin:0 0 24px;padding:20px 22px 15px;border:1px solid #315b77;border-radius:5px;background:linear-gradient(115deg,#0d2034f2,#0a1728f4);box-shadow:inset 3px 0 #70deef,0 10px 30px #0002;overflow:hidden}
+.beginner-lab:after{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,#78e7f5,transparent 72%);opacity:.75;pointer-events:none}
+.beginner-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}
+.beginner-kicker{font:10px ui-monospace,"PingFang SC",monospace;letter-spacing:1.3px;color:#78d9ee}
+.beginner-head h3{margin:3px 0 0;color:#e4f4ff;font-size:16px;font-weight:600;letter-spacing:.3px}
+.guide-readout{display:flex;align-items:baseline;gap:4px;color:#7392aa;font:11px ui-monospace,monospace;white-space:nowrap}
+.guide-readout b{color:#9aebf7;font-size:22px;font-weight:500}
+.guide-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}
+.guide-tabs button{display:flex;align-items:center;gap:9px;min-height:39px;padding:7px 11px;text-align:left;border:1px solid #294a63;background:#0a192b;color:#8eacc3;font-size:12px;transition:background .18s,border-color .18s,color .18s}
+.guide-tabs button b{color:#6a8aa3;font:12px ui-monospace,monospace}
+.guide-tabs button[aria-pressed=true]{border-color:#55b7ce;background:#123349;color:#e1f6ff;box-shadow:inset 0 -2px #77e3f0}
+.guide-tabs button[aria-pressed=true] b{color:#8de9f3}
+.guide-panel{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:17px;min-height:106px;padding:14px 16px;border:1px solid #294a63;background:radial-gradient(ellipse at 8% 50%,#1a47602b,transparent 45%),#091728;transition:border-color .2s,background .2s}
+.guide-panel[data-step="1"]{border-color:#34728a;background:radial-gradient(ellipse at 8% 50%,#1a60722e,transparent 45%),#091728}
+.guide-panel[data-step="2"]{border-color:#566f65;background:radial-gradient(ellipse at 8% 50%,#41603a25,transparent 45%),#091728}
+.guide-orbit{position:relative;width:68px;height:68px;display:grid;place-items:center;border:1px solid #2e6880;border-radius:50%;background:radial-gradient(circle,#14344a 0 28%,#0a192a 29%)}
+.guide-orbit:before,.guide-orbit:after{content:"";position:absolute;pointer-events:none}
+.guide-orbit:before{inset:8px;border:1px dashed #43849a;border-radius:50%;opacity:.75}
+.guide-orbit:after{left:50%;top:5px;width:1px;height:calc(100% - 10px);background:#74d9ea55}
+.guide-orbit i{position:absolute;inset:-5px;border:1px solid #77e4f355;border-radius:50%;animation:guideOrbit 13s linear infinite}
+.guide-orbit i:nth-child(2){inset:14px;border-color:#b9f39155;animation:guideOrbit 9s linear infinite reverse}
+.guide-orbit b{z-index:1;color:#c4f6a0;font:15px ui-monospace,monospace}
+.guide-copy .guide-kicker{font:9px ui-monospace,monospace;letter-spacing:1px;color:#6da9c2}
+.guide-copy h4{margin:3px 0 5px;color:#d9edf8;font-size:14px;font-weight:600}
+.guide-copy p{margin:0;color:#b6cbd9;font-size:13px;line-height:1.75}
+.guide-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:9px;color:#7595ac;font-size:10px}
+.guide-footer button{padding:5px 9px;border-color:#356179;background:#102b3e;color:#9ee7f1;font-size:11px}
+.guide-footer button:hover{background:#174057;border-color:#65cadd}
+@keyframes guideOrbit{to{transform:rotate(360deg)}}
+.motion-off .guide-orbit i{animation:none}
+@media(prefers-reduced-motion:reduce){.guide-orbit i{animation:none!important}.guide-tabs button,.guide-panel{transition:none}}
+@media(max-width:760px){.beginner-lab{padding:16px 14px 12px;margin-bottom:18px}.beginner-head{margin-bottom:11px}.beginner-head h3{font-size:14px}.guide-tabs{gap:5px}.guide-tabs button{justify-content:center;gap:6px;min-height:37px;padding:6px 4px;font-size:11px}.guide-panel{grid-template-columns:54px minmax(0,1fr);gap:11px;min-height:100px;padding:11px}.guide-orbit{width:50px;height:50px}.guide-copy p{font-size:12px;line-height:1.7}.guide-footer{align-items:flex-start;font-size:9px}.guide-footer button{font-size:10px;white-space:nowrap}}

@@ -1,4 +1,4 @@
-const {chromium,webkit}=require('/Users/gitana/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+let chromium,webkit;try{({chromium,webkit}=require('playwright'))}catch{({chromium,webkit}=require('/Users/gitana/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'))};
 const path=require('path'),fs=require('fs');
 (async()=>{const report={date:'2026-10-26',engines:[],checks:[],errors:[],externalRequests:[]};const check=(ok,name)=>{if(!ok)throw Error(name);report.checks.push(name)};let browser;
 try{browser=await chromium.launch({headless:true});report.engines.push('Chromium');const page=await browser.newPage({viewport:{width:1440,height:1050}});page.on('pageerror',e=>report.errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))report.externalRequests.push(r.url())});await page.goto('file://'+path.resolve('index.html'));await page.waitForLoadState('networkidle');await page.waitForTimeout(400);await page.screenshot({path:'qa/desktop.png',fullPage:true});
