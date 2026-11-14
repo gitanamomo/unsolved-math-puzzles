@@ -1,7 +1,7 @@
 let chromium;try{({chromium}=require('playwright'))}catch{({chromium}=require('/Users/gitana/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'))};
 const fs=require('fs'),path=require('path');
 (async()=>{
-  const report={date:'2026-10-31',engine:'Chromium',checks:[],errors:[],externalRequests:[]};
+  const report={date:new Date().toISOString().slice(0,10),engine:'Chromium',checks:[],errors:[],externalRequests:[]};
   let browser;
   const check=(v,n)=>{if(!v)throw Error(n);report.checks.push(n)};
   try{

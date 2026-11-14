@@ -1,0 +1,10 @@
+.workbuddy/
+.wbapp_*.genie
+审计报告-*.md
+tests/
+qa/
+tools/
+versions/
+.git/
+.gitignore
+.DS_Store

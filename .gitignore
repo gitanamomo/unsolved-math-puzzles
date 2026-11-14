@@ -5,3 +5,7 @@
 *.swo
 *~
 node_modules/
+
+# 本地工具与平台临时文件
+.workbuddy/
+.wbapp_*.genie
